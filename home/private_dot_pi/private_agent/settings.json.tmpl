@@ -38,10 +38,15 @@
   "markdown": {
     "mermaid": "streaming"
   },
-  "showCacheMissNotices": true,
   "defaultProjectTrust": "always",
   "doubleEscapeAction": "tree",
   "tuiMode": "fullscreen",
   "extensionChangelogVersions": {{ $extensionChangelogVersions | toPrettyJson | trimSuffix "\n" | replace "\n" "\n  " }},
-  "hideThinkingBlock": true
+  "hideThinkingBlock": true,
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  }
 }
