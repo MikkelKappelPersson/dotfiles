@@ -14,9 +14,11 @@ Managed with [chezmoi](https://www.chezmoi.io/). Source state is `home/` (see `.
 | `home/run_onchange_gnome-*.sh.tmpl` | GNOME settings/shortcuts on change |
 | `.github/copilot-instructions.md` | machine spec for agents working in this repo |
 
-Not tracked on purpose: the Betterbird/Thunderbird profile (`~/.thunderbird`).
-Mail account, identity, server and calendar definitions live only on the machine
-that uses them; credentials (`key4.db`, `logins.json`) must never be committed.
+Not tracked on purpose: local mail client state — the Betterbird/Thunderbird
+profile (`~/.thunderbird`) and Hylki's config/cache (`~/.config/hylki`,
+`~/.local/share/hylki`). Mail account, identity, server and calendar definitions
+live only on the machine that uses them; credentials (e.g. Betterbird's
+`key4.db`/`logins.json`) must never be committed.
 
 ## Scripts
 
