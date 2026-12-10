@@ -1,0 +1,17 @@
+[Unit]
+Description=Restart xdg-desktop-portal once the GNOME session is up (accent-color fix)
+After=graphical-session.target
+Wants=xdg-desktop-portal.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# At login the portal frontend can start before any backend is reachable
+# (no display yet); it then latches onto the GTK backend for Settings,
+# which has no accent-color, and every libadwaita app falls back to blue.
+# Pre-activate the GNOME backend, then restart the frontend so its probe
+# finds it and the system accent (purple) reaches apps again.
+ExecStart=/bin/sh -c 'timeout 10 gdbus call --session --dest org.freedesktop.impl.portal.desktop.gnome --object-path /org/freedesktop/portal/desktop --method org.freedesktop.impl.portal.Settings.Read org.freedesktop.appearance color-scheme >/dev/null 2>&1; systemctl --user restart xdg-desktop-portal.service'
+
+[Install]
+WantedBy=graphical-session.target
