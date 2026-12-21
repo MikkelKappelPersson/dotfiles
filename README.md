@@ -8,7 +8,7 @@ Managed with [chezmoi](https://www.chezmoi.io/). Source state is `home/` (see `.
 |---|---|
 | `home/` | chezmoi source state |
 | `home/.chezmoidata/packages.yaml` | package lists used by install scripts |
-| `home/private_dot_pi/` | pi config: `settings.json.tmpl`, `models.json`, `AGENTS.md` |
+| `home/private_dot_pi/` | pi config: `models.json` only — `~/.pi/agent/settings.json` is intentionally not managed (pi rewrites it; it always drifted) |
 | `home/run_pi-extensions-clone.sh` | clone/pull pi extension git repos (runs every apply) |
 | `home/run_onchange_endeavouros-install-packages.sh.tmpl` | package install on package-list change |
 | `home/run_onchange_gnome-*.sh.tmpl` | GNOME settings/shortcuts on change |
@@ -51,5 +51,5 @@ chezmoi diff            # preview
 chezmoi status          # see what would change
 ```
 
-After editing `home/private_dot_pi/private_agent/settings.json.tmpl`, run
-`chezmoi apply ~/.pi/agent/settings.json` and `/reload` in pi.
+`~/.pi/agent/settings.json` is not managed by chezmoi — edit it directly in
+pi; don't `chezmoi add` it back.

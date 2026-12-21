@@ -39,8 +39,8 @@ abort `apply` on a dirty checkout and cannot handle dependency installs.
 
 ## Pi config
 
-- `home/private_dot_pi/private_agent/settings.json.tmpl` generates
-  `~/.pi/agent/settings.json`. Edit the template, not the deployed file.
-- `lastChangelogVersion` is read from the deployed file on purpose, so `chezmoi status`
-  stays clean across pi upgrades.
-- After editing the template: `chezmoi apply ~/.pi/agent/settings.json`, then `/reload` in pi.
+- `~/.pi/agent/settings.json` is deliberately **not** chezmoi-managed (also
+  listed in `home/.chezmoiignore`). Pi rewrites it constantly, so it always
+  drifted and blocked `chezmoi update` with a conflict prompt. Don't re-add
+  it; edit the deployed file directly (or in pi) — pi owns it.
+- `home/private_dot_pi/private_agent/models.json` is still managed.
