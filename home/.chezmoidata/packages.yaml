@@ -25,7 +25,7 @@ packages:
       - vlc
 
       # mail
-      - hylki
+      - hylki-bin
       
       # Terminal emulators
       - ghostty
